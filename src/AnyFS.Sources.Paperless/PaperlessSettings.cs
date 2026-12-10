@@ -105,6 +105,7 @@ public sealed class PaperlessSettings
         var segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
         var kept = segments.TakeWhile(s => !AppRoutes.Contains(s, StringComparer.OrdinalIgnoreCase)).ToList();
         var path = "/" + string.Join('/', kept) + (kept.Count > 0 ? "/" : "");
-        return new UriBuilder(uri.Scheme, uri.Host, uri.Port, path).Uri;
+        // Not UriBuilder(scheme, host, port, path): the trimmed AnyFS host does not keep that constructor (MissingMethodException).
+        return new UriBuilder(uri.Scheme, uri.Host, uri.Port) { Path = path }.Uri;
     }
 }

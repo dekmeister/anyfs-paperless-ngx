@@ -681,6 +681,10 @@ public sealed class PaperlessSettingsTests
     [DataRow("https://paperless.example.com/documents/12/details", "https://paperless.example.com/")]
     [DataRow("https://example.com/paperless/api/documents/?page=2", "https://example.com/paperless/")]
     [DataRow("http://10.0.0.5:8000/dashboard", "http://10.0.0.5:8000/")]
+    [DataRow("https://user:pw@paperless.example.com:8443/documents/", "https://paperless.example.com:8443/")]
+    [DataRow("https://paperless.example.com:443/#top", "https://paperless.example.com/")]
+    [DataRow("http://[fd00::5]:8000/dashboard", "http://[fd00::5]:8000/")]
+    [DataRow("https://example.com/my%20docs/api/", "https://example.com/my%20docs/")]
     public void AnAddressIsTidied(string given, string tidied) => Assert.AreEqual(tidied, PaperlessSettings.Tidy(given)!.AbsoluteUri);
 
     [TestMethod]
