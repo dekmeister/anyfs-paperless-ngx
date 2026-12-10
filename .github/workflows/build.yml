@@ -52,6 +52,18 @@ jobs:
         working-directory: anyfs-paperless
         run: dotnet test anyfs-paperless.slnx -c Release --no-build
 
+      # Building AnyFS.App (to run its checker) fails in CI unless the Firefox driver it embeds has been fetched first
+      - name: Cache geckodriver
+        uses: actions/cache@v4
+        with:
+          path: AnyFS/tools/geckodriver
+          key: geckodriver-${{ runner.os }}-${{ hashFiles('AnyFS/scripts/geckodriver.json') }}
+
+      - name: Fetch geckodriver
+        working-directory: AnyFS
+        shell: pwsh
+        run: ./scripts/fetch-geckodriver.ps1
+
       - name: Check the plugin with AnyFS's own checker
         working-directory: AnyFS
         run: dotnet run --project src/AnyFS.App -- plugin check ../anyfs-paperless/src/AnyFS.Sources.Paperless/bin/Release/net10.0/AnyFS.Sources.Paperless.dll
