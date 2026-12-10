@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AnyFS.Sources.Paperless/AnyFS.Sources.Paperless.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AnyFS.Sources.Paperless.Tests/AnyFS.Sources.Paperless.Tests.csproj" />
+  </Folder>
+</Solution>
